@@ -490,6 +490,7 @@ a {
 /* every card shares this base, then each one adds its own bits */
 .about-card,
 .skill-group,
+.process-step,
 .project-card,
 .contact-card {
     background: var(--card);
@@ -500,6 +501,7 @@ a {
 
 .about-card:hover,
 .skill-group:hover,
+.process-step:hover,
 .project-card:hover {
     transform: translateY(-6px);
     border-color: var(--lime-line);
@@ -585,7 +587,7 @@ a {
 
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
     width: min(1200px, 90%);
     margin: 0 auto;
@@ -638,6 +640,61 @@ a {
     color: var(--lime);
     border-color: var(--lime-line);
     background: var(--lime-wash);
+}
+
+/* =========================================================
+   process
+   ========================================================= */
+
+.process {
+    background: linear-gradient(180deg, rgba(17, 24, 21, .55), transparent);
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: min(1200px, 90%);
+    margin: 0 auto;
+}
+
+.process-step {
+    position: relative;
+    padding: 34px 30px;
+    overflow: hidden;
+}
+
+.process-number {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    color: var(--lime);
+    font-size: .82rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+.process-icon {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 24px;
+    border: 1px solid var(--lime-line);
+    border-radius: 14px;
+    background: var(--lime-wash);
+    color: var(--lime);
+    font-size: 1.4rem;
+}
+
+.process-step h3 {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.process-step p {
+    color: var(--ink-soft);
+    font-size: .96rem;
 }
 
 /* =========================================================
@@ -1085,6 +1142,7 @@ body::before {
 
     .about-grid,
     .skills-grid,
+    .process-grid,
     .projects-grid,
     .contact-grid {
         width: 100%;
@@ -1098,6 +1156,14 @@ body::before {
 }
 
 @media (max-width: 560px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+
     .hero-actions {
         flex-direction: column;
         align-items: center;
